@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Winter Editorial</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
+  />
+
+  <style>
+    :root {
+      --bg-obsidian: #030612;
+      --bg-midnight: #07122a;
+      --surface: rgba(9, 18, 40, 0.78);
+      --surface-elevated: rgba(13, 25, 54, 0.88);
+      --gold: #e6c67c;
+      --gold-bright: #f7e1a0;
+      --crimson: #c93b4b;
+      --crimson-soft: rgba(201, 59, 75, 0.16);
+      --ice: #f4f7fb;
+      --muted: #94a3b8;
+      --hairline: rgba(230, 198, 124, 0.2);
+      --hairline-strong: rgba(230, 198, 124, 0.55);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #020510;
+      color: var(--ice);
+      font-family: var(--font-body);
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #020510 0%, #050e24 48%, #071430 100%);
+      overflow-x: clip;
+      line-height: 1.65;
+      position: relative;
+      opacity: 1;
+    }
+
+    /* Clean Subtle Architectural Horizon Glow */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(28, 64, 138, 0.28), transparent 72%);
+    }
+
+    /* Single Unified High-FPS Canvas (Stars + Snow + Confetti) */
+    #stage-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 3;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Top Minimal Editorial Nav */
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 36px;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .top-bar-brand {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .top-bar-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .top-bar-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .top-bar-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 96px;
+      position: relative;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fade-in 0.9s ease 0.1s forwards;
+    }
+
+    .hero-kicker::before,
+    .hero-kicker::after {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .hero-kicker::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4.1rem, 10.5vw, 8.6rem);
+      font-weight: 600;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      color: var(--ice);
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-title-line {
+      display: block;
+    }
+
+    .hero-title-italic {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold-bright);
+      text-shadow: 0 0 36px rgba(230, 198, 124, 0.28);
+    }
+
+    .hero-title .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(26px);
+      animation: char-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-title .space {
+      display: inline-block;
+      width: 0.24em;
+    }
+
+    @keyframes char-up {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Balanced, tight editorial divider between title & subtitle */
+    .hero-divider {
+      width: 1px;
+      height: 36px;
+      margin: 26px auto 22px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+      opacity: 0;
+      animation: fade-in 0.8s ease 0.75s forwards;
+    }
+
+    .hero-subtitle {
+      max-width: 520px;
+      font-size: clamp(0.98rem, 1.6vw, 1.1rem);
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 38px;
+      opacity: 0;
+      animation: fade-up 0.85s ease 0.85s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      opacity: 0;
+      animation: fade-up 0.85s ease 1.02s forwards;
+    }
+
+    /* Clean Architectural Editorial Buttons (no pseudo-element clipping artifacts) */
+    .btn-magnetic {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 32px;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #070b14;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-magnetic:hover {
+      background: var(--gold-bright);
+      border-color: var(--gold-bright);
+      box-shadow: 0 10px 30px rgba(230, 198, 124, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .btn-magnetic:active {
+      transform: translateY(0);
+    }
+
+    .btn-magnetic svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .btn-magnetic:hover svg {
+      transform: translateX(2px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(244, 247, 251, 0.22);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ice);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      background: rgba(230, 198, 124, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost:active {
+      transform: translateY(0);
+    }
+
+    .btn-ghost svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .btn-crimson {
+      border-color: var(--crimson);
+      background: var(--crimson);
+      color: var(--ice);
+    }
+
+    .btn-crimson:hover {
+      background: #dc4657;
+      border-color: #dc4657;
+      color: var(--ice);
+      box-shadow: 0 12px 34px rgba(201, 59, 75, 0.38);
+    }
+
+    /* Expressive Interactive Scroll Indicator */
+    .scroll-cue {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold);
+      opacity: 0;
+      animation: fade-in 0.9s ease 1.15s forwards;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      cursor: pointer;
+    }
+
+    .scroll-cue.hidden {
+      opacity: 0 !important;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(10px);
+    }
+
+    .scroll-cue-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(244, 247, 251, 0.72);
+      transition: color 0.25s ease;
+    }
+
+    .scroll-mouse {
+      width: 22px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(230, 198, 124, 0.55);
+      display: flex;
+      justify-content: center;
+      padding-top: 7px;
+      background: rgba(230, 198, 124, 0.04);
+      box-shadow: 0 0 18px rgba(230, 198, 124, 0.12);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .scroll-wheel {
+      width: 3px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+      animation: wheel-drop 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .scroll-cue:hover .scroll-mouse {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 24px rgba(230, 198, 124, 0.32);
+    }
+
+    .scroll-cue:hover .scroll-cue-label {
+      color: var(--gold-bright);
+    }
+
+    @keyframes wheel-drop {
+      0% { transform: translateY(0); opacity: 1; }
+      65% { transform: translateY(11px); opacity: 0.2; }
+      100% { transform: translateY(0); opacity: 0; }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sections */
+    section {
+      padding: 108px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.2vw, 4rem);
+      font-weight: 600;
+      color: var(--ice);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold-bright);
+    }
+
+    .section-desc {
+      max-width: 540px;
+      margin: 16px auto 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Legends Grid (Ded Moroz & Santa Claus) */
+    .legends-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      perspective: 1200px;
+    }
+
+    .tilt-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 44px 36px 38px;
+      background: linear-gradient(160deg, var(--surface-elevated), var(--surface));
+      border: 1px solid var(--hairline);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.48);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, border-color 0.35s ease, box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(230, 198, 124, 0.14),
+        transparent 52%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+
+    .tilt-card:hover {
+      border-color: var(--hairline-strong);
+      box-shadow: 0 32px 76px rgba(0, 0, 0, 0.65);
+    }
+
+    .card-crimson:hover {
+      border-color: rgba(201, 59, 75, 0.6);
+    }
+
+    .card-illustration {
+      width: 152px;
+      height: 152px;
+      margin: 0 auto 28px;
+      transform: translateZ(30px);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      transform: translateZ(18px);
+    }
+
+    .card-crimson .card-meta {
+      color: #f38b96;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--ice);
+      line-height: 1.05;
+      margin-bottom: 14px;
+      transform: translateZ(22px);
+    }
+
+    .card-text {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      transform: translateZ(14px);
+    }
+
+    .card-traits {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      transform: translateZ(16px);
+    }
+
+    .card-traits li {
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--ice);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Countdown Section */
+    .countdown-panel {
+      border-radius: 28px;
+      padding: 64px 40px;
+      background: linear-gradient(155deg, rgba(12, 24, 52, 0.88), rgba(5, 11, 26, 0.94));
+      border: 1px solid var(--hairline);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .countdown-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .greeting-quote {
+      max-width: 620px;
+      margin: 0 auto 44px;
+      font-size: clamp(1rem, 1.8vw, 1.14rem);
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .greeting-quote strong {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 155px));
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .timer-unit {
+      padding: 26px 12px;
+      border-radius: 18px;
+      background: rgba(3, 6, 18, 0.65);
+      border: 1px solid rgba(230, 198, 124, 0.18);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .timer-unit:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .timer-value {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5.5vw, 4rem);
+      font-weight: 600;
+      color: var(--gold-bright);
+      line-height: 0.95;
+    }
+
+    .timer-label {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .countdown-status {
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      color: rgba(148, 163, 184, 0.78);
+    }
+
+    /* Wish Section */
+    .wish-section {
+      padding-bottom: 120px;
+      text-align: center;
+    }
+
+    .wish-card-wrap {
+      max-width: 660px;
+      margin: 38px auto 0;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    }
+
+    .wish-card-wrap.open {
+      max-height: 380px;
+      opacity: 1;
+    }
+
+    .wish-card {
+      padding: 40px 34px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(16, 30, 62, 0.9), rgba(7, 14, 32, 0.95));
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .wish-card-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .wish-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+      color: var(--ice);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .wish-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 32px 24px 42px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      color: rgba(148, 163, 184, 0.72);
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 840px) {
+      .legends-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timer-grid {
+        grid-template-columns: repeat(2, minmax(0, 155px));
+      }
+
+      .top-bar {
+        padding: 22px 24px;
+      }
+
+      .top-bar-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        padding: 100px 20px 80px;
+      }
+
+      .tilt-card {
+        padding: 32px 24px;
+      }
+
+      .countdown-panel {
+        padding: 42px 20px;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .btn-magnetic,
+      .btn-ghost {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true"></div>
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
+
+  <nav class="top-bar" aria-label="Primary">
+    <span class="top-bar-brand">EDITION 2027</span>
+    <div class="top-bar-links">
+      <a href="#legends">Legends</a>
+      <a href="#countdown">Countdown</a>
+      <a href="#wish">Fortune</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-kicker">Winter Solstice &amp; Midnight</div>
+
+      <h1 class="hero-title" id="hero-title" aria-label="Happy New Year!">
+        <span class="hero-title-line">Happy</span>
+        <span class="hero-title-line hero-title-italic">New Year!</span>
+      </h1>
+
+      <div class="hero-divider" aria-hidden="true"></div>
+
+      <p class="hero-subtitle">
+        May the midnight chimes wrap your home in quiet warmth, illuminate every winter evening,
+        and turn bold dreams into unforgettable chapters.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#wish" class="btn-magnetic" data-magnetic>
+          <span>Make a Wish</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M8 1v14M1 8h14M3.2 3.2l9.6 9.6M12.8 3.2L3.2 12.8" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </a>
+        <a href="#countdown" class="btn-ghost" data-magnetic>
+          <span>Countdown</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+
+      <a href="#legends" class="scroll-cue" id="scroll-cue" aria-label="Scroll to Legends">
+        <span class="scroll-mouse" aria-hidden="true">
+          <span class="scroll-wheel"></span>
+        </span>
+        <span class="scroll-cue-label">Explore</span>
+      </a>
+    </header>
+
+    <!-- Legends: Ded Moroz & Santa Claus -->
+    <section id="legends">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Two Winter Legends</span>
+          <h2 class="section-title">Keepers of <em>Midnight Magic</em></h2>
+          <p class="section-desc">
+            Across frosted horizons and starlit rooftops, two timeless figures carry light,
+            generosity, and wonder into the turning of the year.
+          </p>
+        </div>
+
+        <div class="legends-grid">
+          <!-- Ded Moroz -->
+          <article class="tilt-card reveal" data-tilt>
+            <div class="card-illustration">
+              <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ded Moroz editorial illustration">
+                <circle cx="90" cy="90" r="76" stroke="url(#dm-ring)" stroke-width="1" stroke-dasharray="3 5" opacity="0.65" />
+                <circle cx="90" cy="90" r="64" fill="url(#dm-aura)" opacity="0.35" />
+                <!-- Crystal Staff -->
+                <line x1="140" y1="30" x2="140" y2="158" stroke="#e6c67c" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M140 16L144 26L154 30L144 34L140 44L136 34L126 30L136 26Z" fill="#f7e1a0" />
+                <!-- Royal Blue Coat -->
+                <path d="M46 158C48 112 64 96 90 96C116 96 132 112 134 158Z" fill="url(#dm-coat)" stroke="#e6c67c" stroke-width="1.5" />
+                <path d="M84 97H96L98 158H82L84 97Z" fill="#f4f7fb" />
+                <rect x="44" y="150" width="92" height="9" rx="4.5" fill="#f4f7fb" />
+                <rect x="54" y="124" width="72" height="6" rx="3" fill="#e6c67c" />
+                <!-- Face & Beard -->
+                <circle cx="90" cy="70" r="20" fill="#fde2c8" />
+                <circle cx="82" cy="67" r="2.2" fill="#0b1224" />
+                <circle cx="98" cy="67" r="2.2" fill="#0b1224" />
+                <path d="M68 74C67 104 79 121 90 125C101 121 113 104 112 74C104 81 97 83 90 83C83 83 76 81 68 74Z" fill="#f4f7fb" />
+                <!-- Boyar Hat -->
+                <path d="M67 56C69 34 111 34 113 56Z" fill="#1e3a8a" stroke="#e6c67c" stroke-width="1.5" />
+                <rect x="63" y="50" width="54" height="10" rx="5" fill="#f4f7fb" />
+                <defs>
+                  <linearGradient id="dm-ring" x1="14" y1="14" x2="166" y2="166" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#e6c67c" />
+                    <stop offset="1" stop-color="#60a5fa" stop-opacity="0.2" />
+                  </linearGradient>
+                  <radialGradient id="dm-aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(90 90) rotate(90) scale(64)">
+                    <stop stop-color="#60a5fa" />
+                    <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="dm-coat" x1="90" y1="96" x2="90" y2="158" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#1d4ed8" />
+                    <stop offset="1" stop-color="#0f2357" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="card-meta">
+              <span>01 / Frost Sovereign</span>
+              <span>North</span>
+            </div>
+            <h3 class="card-title">Ded Moroz</h3>
+            <p class="card-text">
+              Draped in sapphire and champagne-gold embroidery, Ded Moroz glides across snow-bound
+              forests with his crystal staff, etching silver patterns onto midnight glass.
+            </p>
+            <ul class="card-traits">
+              <li>Crystal Staff</li>
+              <li>Sapphire Coat</li>
+              <li>Midnight Troika</li>
+            </ul>
+          </article>
+
+          <!-- Santa Claus -->
+          <article class="tilt-card card-crimson reveal" data-tilt>
+            <div class="card-illustration">
+              <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Santa Claus editorial illustration">
+                <circle cx="90" cy="90" r="76" stroke="url(#sc-ring)" stroke-width="1" stroke-dasharray="3 5" opacity="0.65" />
+                <circle cx="90" cy="90" r="64" fill="url(#sc-aura)" opacity="0.32" />
+                <!-- Crimson Suit -->
+                <path d="M46 158C48 112 64 96 90 96C116 96 132 112 134 158Z" fill="url(#sc-coat)" stroke="#e6c67c" stroke-width="1.2" stroke-opacity="0.6" />
+                <rect x="44" y="150" width="92" height="9" rx="4.5" fill="#f4f7fb" />
+                <!-- Belt & Gold Buckle -->
+                <rect x="52" y="124" width="76" height="8" rx="3" fill="#0b0f1c" />
+                <rect x="82" y="121" width="16" height="14" rx="2.5" stroke="#e6c67c" stroke-width="2.5" />
+                <!-- Face & Glasses -->
+                <circle cx="90" cy="70" r="20" fill="#fde2c8" />
+                <circle cx="82" cy="67" r="4.5" stroke="#e6c67c" stroke-width="1.4" />
+                <circle cx="98" cy="67" r="4.5" stroke="#e6c67c" stroke-width="1.4" />
+                <line x1="86.5" y1="67" x2="93.5" y2="67" stroke="#e6c67c" stroke-width="1.4" />
+                <circle cx="82" cy="67" r="1.9" fill="#0b1224" />
+                <circle cx="98" cy="67" r="1.9" fill="#0b1224" />
+                <!-- Beard -->
+                <path d="M67 74C65 96 77 112 90 114C103 112 115 96 113 74C105 80 97 82 90 82C83 82 75 80 67 74Z" fill="#f4f7fb" />
+                <!-- Hat -->
+                <path d="M66 55C70 28 110 25 124 48L111 55Z" fill="#c93b4b" />
+                <circle cx="126" cy="50" r="6" fill="#f4f7fb" />
+                <rect x="63" y="49" width="54" height="10" rx="5" fill="#f4f7fb" />
+                <defs>
+                  <linearGradient id="sc-ring" x1="14" y1="14" x2="166" y2="166" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#c93b4b" />
+                    <stop offset="1" stop-color="#e6c67c" stop-opacity="0.25" />
+                  </linearGradient>
+                  <radialGradient id="sc-aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(90 90) rotate(90) scale(64)">
+                    <stop stop-color="#c93b4b" />
+                    <stop offset="1" stop-color="#c93b4b" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="sc-coat" x1="90" y1="96" x2="90" y2="158" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#d94656" />
+                    <stop offset="1" stop-color="#7f1d28" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="card-meta">
+              <span>02 / Starlight Herald</span>
+              <span>Global</span>
+            </div>
+            <h3 class="card-title">Santa Claus</h3>
+            <p class="card-text">
+              Guided by the brightest winter constellations, Santa Claus crosses sleeping skylines
+              in crimson velvet, leaving quiet warmth and golden-wrapped surprises by the hearth.
+            </p>
+            <ul class="card-traits">
+              <li>Starry Sleigh</li>
+              <li>Crimson Velvet</li>
+              <li>Golden Buckle</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section id="countdown">
+      <div class="container">
+        <div class="countdown-panel reveal">
+          <span class="section-eyebrow">Countdown to 2027</span>
+          <h2 class="section-title" style="margin-bottom: 18px;">Moments Until <em>Midnight</em></h2>
+          <p class="greeting-quote">
+            Leave the weight of yesterday behind. Here’s to
+            <strong>fearless beginnings</strong>, <strong>unhurried evenings</strong>,
+            and the quiet beauty of fresh snow beneath golden light.
+          </p>
+
+          <div class="timer-grid" aria-live="polite">
+            <div class="timer-unit">
+              <span class="timer-value" id="cd-days">00</span>
+              <span class="timer-label">Days</span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-value" id="cd-hours">00</span>
+              <span class="timer-label">Hours</span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-value" id="cd-minutes">00</span>
+              <span class="timer-label">Minutes</span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-value" id="cd-seconds">00</span>
+              <span class="timer-label">Seconds</span>
+            </div>
+          </div>
+          <p class="countdown-status" id="cd-status">Counting down to January 1, 2027 (local time)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wish Section -->
+    <section id="wish" class="wish-section">
+      <div class="container">
+        <div class="section-header reveal" style="margin-bottom: 36px;">
+          <span class="section-eyebrow">Midnight Fortune</span>
+          <h2 class="section-title">Catch Your <em>2027</em> Wish</h2>
+          <p class="section-desc">
+            Trigger a burst of golden confetti across the night sky and unveil a personal blessing for the year ahead.
+          </p>
+        </div>
+
+        <div class="reveal">
+          <button type="button" class="btn-magnetic btn-crimson" id="wish-btn" data-magnetic>
+            <span id="wish-btn-text">Make a Wish</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M8 1.5L9.7 6.3L14.5 8L9.7 9.7L8 14.5L6.3 9.7L1.5 8L6.3 6.3Z" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="wish-card-wrap" id="wish-card-wrap" aria-live="polite">
+            <div class="wish-card">
+              <div class="wish-card-badge">Your 2027 Blessing</div>
+              <p class="wish-text" id="wish-text"></p>
+              <p class="wish-hint">Click again anytime to launch another burst.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Edition <span>2027</span> — Crafted in Obsidian, Gold &amp; Crimson
+  </footer>
+
+  <script>
+    (() => {
+      // 1. Smooth Font Ready Reveal (prevents FOUT jump, safety timeout 250ms)
+      const revealBody = () => document.body.classList.add('fonts-ready');
+      if (document.fonts && document.fonts.ready) {
+        Promise.race([
+          document.fonts.ready,
+          new Promise((resolve) => setTimeout(resolve, 250))
+        ]).then(revealBody);
+      } else {
+        revealBody();
+      }
+
+      // 2. Hero Letter-by-Letter Reveal
+      document.querySelectorAll('.hero-title-line').forEach((line, lineIdx) => {
+        const text = line.textContent.trim();
+        line.textContent = '';
+        [...text].forEach((char, idx) => {
+          const span = document.createElement('span');
+          if (char === ' ') {
+            span.className = 'space';
+            span.innerHTML = '&nbsp;';
+          } else {
+            span.className = 'char';
+            span.textContent = char;
+            span.style.animationDelay = `${0.14 + lineIdx * 0.25 + idx * 0.04}s`;
+          }
+          line.appendChild(span);
+        });
+      });
+
+      // 3. Scroll Reveal Observer + Safe Scroll Fallback
+      const revealEls = Array.from(document.querySelectorAll('.reveal'));
+      const revealIfInView = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        revealEls.forEach((el) => {
+          if (!el.classList.contains('visible')) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < vh * 0.96) {
+              el.classList.add('visible');
+            }
+          }
+        });
+      };
+
+      const scrollCue = document.getElementById('scroll-cue');
+      const onScroll = () => {
+        revealIfInView();
+        if (scrollCue) {
+          scrollCue.classList.toggle('hidden', window.scrollY > 60);
+        }
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.04, rootMargin: '0px 0px -20px 0px' }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+      window.addEventListener('scroll', onScroll, { passive: true });
+      revealIfInView();
+
+      // 4. Single Unified High-FPS Canvas (Stars + Pre-rendered Snow Sprite + Confetti)
+      const canvas = document.getElementById('stage-canvas');
+      const ctx = canvas.getContext('2d', { alpha: true });
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initStars();
+      }
+
+      // Pre-rendered soft-glow snowflake sprite (10x faster than arc() per flake)
+      const flakeSprite = document.createElement('canvas');
+      flakeSprite.width = 24;
+      flakeSprite.height = 24;
+      const fCtx = flakeSprite.getContext('2d');
+      const grad = fCtx.createRadialGradient(12, 12, 0, 12, 12, 12);
+      grad.addColorStop(0, 'rgba(244, 247, 251, 1)');
+      grad.addColorStop(0.45, 'rgba(244, 247, 251, 0.72)');
+      grad.addColorStop(1, 'rgba(244, 247, 251, 0)');
+      fCtx.fillStyle = grad;
+      fCtx.fillRect(0, 0, 24, 24);
+
+      let stars = [];
+      function initStars() {
+        const count = Math.min(140, Math.floor((width * height) / 11000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height * 0.85,
+          size: Math.random() * 1.6 + 0.6,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.015 + 0.005,
+          gold: Math.random() < 0.24
+        }));
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+
+      // Pointer tracking for snow interaction
+      const pointer = { x: -9999, y: -9999, active: false };
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener('mouseleave', () => { pointer.active = false; }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) {
+          pointer.x = e.touches[0].clientX;
+          pointer.y = e.touches[0].clientY;
+          pointer.active = true;
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', () => { pointer.active = false; }, { passive: true });
+
+      const flakeCount = width < 640 ? 95 : 165;
+      const flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 7.5 + 3.5,
+        vy: Math.random() * 1.15 + 0.45,
+        vx: 0,
+        swayAmp: Math.random() * 0.42 + 0.15,
+        swayFreq: Math.random() * 0.012 + 0.005,
+        phase: Math.random() * Math.PI * 2,
+        alpha: Math.random() * 0.52 + 0.32
+      }));
+
+      // Confetti particles
+      let particles = [];
+      const palette = ['#f7e1a0', '#e6c67c', '#c93b4b', '#f4f7fb', '#93c5fd'];
+
+      function launchFirework(originX, originY, count = 85) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 8.5 + 2.5;
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.6,
+            size: Math.random() * 5.5 + 3.5,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            alpha: 1,
+            decay: Math.random() * 0.013 + 0.01
+          });
+        }
+      }
+
+      // Delta-time animation loop (silky smooth across 60Hz/120Hz/144Hz displays)
+      let lastTime = performance.now();
+      let tick = 0;
+
+      function render(now) {
+        const dt = Math.min((now - lastTime) / 16.6667, 2.2);
+        lastTime = now;
+        tick += dt;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed * dt;
+          const a = 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.globalAlpha = a;
+          ctx.fillStyle = s.gold ? '#e6c67c' : '#f4f7fb';
+          ctx.fillRect(s.x, s.y, s.size, s.size);
+        }
+
+        // Snowflakes
+        const windGlobal = Math.sin(tick * 0.004) * 0.32;
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.phase += f.swayFreq * dt;
+          const wind = windGlobal + Math.sin(f.phase) * f.swayAmp;
+
+          if (pointer.active) {
+            const dx = f.x - pointer.x;
+            const dy = f.y - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 12100 && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              const push = (1 - dist / 110) * 1.9 * dt;
+              f.vx += (dx / dist) * push;
+              f.y += (dy / dist) * push * 0.4;
+            }
+          }
+
+          f.vx *= Math.pow(0.94, dt);
+          f.x += (wind + f.vx) * dt;
+          f.y += f.vy * dt;
+
+          if (f.y > height + 12) {
+            f.y = -12;
+            f.x = Math.random() * width;
+            f.vx = 0;
+          }
+          if (f.x > width + 12) f.x = -12;
+          else if (f.x < -12) f.x = width + 12;
+
+          ctx.globalAlpha = f.alpha;
+          ctx.drawImage(flakeSprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
+        }
+
+        // Confetti
+        if (particles.length > 0) {
+          let writeIdx = 0;
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.vy += 0.14 * dt;
+            p.vx *= Math.pow(0.985, dt);
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.rotation += p.vRot * dt;
+            p.alpha -= p.decay * dt;
+
+            if (p.alpha > 0.02) {
+              particles[writeIdx++] = p;
+              ctx.save();
+              ctx.globalAlpha = p.alpha;
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rotation);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size * 0.5, -p.size * 0.28, p.size, p.size * 0.56);
+              ctx.restore();
+            }
+          }
+          particles.length = writeIdx;
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+
+      // 5. 3D Tilt Cards
+      document.querySelectorAll('[data-tilt]').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = ((y / rect.height) - 0.5) * -10;
+          const ry = ((x / rect.width) - 0.5) * 10;
+          card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+          card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+          card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+      });
+
+      // 6. Real-Time Countdown
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-minutes');
+      const secsEl = document.getElementById('cd-seconds');
+      const statusEl = document.getElementById('cd-status');
+
+      const targetYear = new Date().getFullYear() + 1;
+      const targetDate = new Date(targetYear, 0, 1, 0, 0, 0);
+
+      function updateCountdown() {
+        const diff = targetDate - new Date();
+        if (diff <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minsEl.textContent = '00';
+          secsEl.textContent = '00';
+          statusEl.textContent = `Happy New Year ${targetYear}!`;
+          return;
+        }
+        daysEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        hoursEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        minsEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        secsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+        statusEl.textContent = `Counting down to January 1, ${targetYear} (local time)`;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 7. Make a Wish + Confetti Firework Bursts
+      const wishes = [
+        'May your boldest ideas take flight and become your proudest milestones in 2027.',
+        'A year of unhurried mornings, fearless journeys, and evenings lit with laughter.',
+        'May extraordinary good news arrive right when you least expect it.',
+        'Wishing you unshakable calm, vibrant health, and moments that leave you breathless.',
+        'Every winter star is aligned for your next leap — step forward without hesitation.',
+        'May your home stay warm, your curiosity stay sharp, and your circle stay true.',
+        'A luminous breakthrough and unforgettable celebrations await you in 2027.'
+      ];
+
+      let lastWish = -1;
+      const wishBtn = document.getElementById('wish-btn');
+      const wishBtnText = document.getElementById('wish-btn-text');
+      const wishWrap = document.getElementById('wish-card-wrap');
+      const wishText = document.getElementById('wish-text');
+
+      wishBtn.addEventListener('click', (e) => {
+        const rect = wishBtn.getBoundingClientRect();
+        const cx = e.clientX || rect.left + rect.width / 2;
+        const cy = e.clientY || rect.top + rect.height / 2;
+
+        launchFirework(cx, cy, 95);
+        setTimeout(() => launchFirework(width * 0.25, height * 0.35, 65), 160);
+        setTimeout(() => launchFirework(width * 0.75, height * 0.32, 65), 320);
+
+        let next;
+        do {
+          next = Math.floor(Math.random() * wishes.length);
+        } while (next === lastWish && wishes.length > 1);
+        lastWish = next;
+
+        wishText.textContent = `“${wishes[next]}”`;
+        wishWrap.classList.add('open');
+        wishBtnText.textContent = 'Make Another Wish';
+      });
+
+      // 8. Initial reveal check complete
+    })();
+  </script>
+</body>
+</html>
